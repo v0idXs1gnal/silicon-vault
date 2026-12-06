@@ -1,0 +1,386 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "originX": 0,
+    "originY": 0,
+    "zoomLevel": 1,
+    "show": 431,
+    "database": 4,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "lockSettings": 63
+  },
+  "doc": {
+    "tableIds": [
+      "categories",
+      "products",
+      "users",
+      "orders",
+      "order_items"
+    ],
+    "relationshipIds": [
+      "category_products",
+      "user_orders",
+      "order_items_order",
+      "product_order_items"
+    ]
+  },
+  "collections": {
+    "tableEntities": {
+      "categories": {
+        "id": "categories",
+        "name": "categories",
+        "columnIds": [
+          "category_id",
+          "category_name"
+        ],
+        "ui": {
+          "x": -59.15055000000007,
+          "y": 376.02855
+        }
+      },
+      "order_items": {
+        "id": "order_items",
+        "name": "order_items",
+        "comment": "Proposed; not yet implemented",
+        "columnIds": [
+          "item_id",
+          "item_order_id",
+          "item_product_id",
+          "item_quantity",
+          "item_unit_price"
+        ],
+        "ui": {
+          "x": 1064.84945,
+          "y": 225.02855
+        }
+      },
+      "orders": {
+        "id": "orders",
+        "name": "orders",
+        "comment": "Proposed; not yet implemented",
+        "columnIds": [
+          "order_id",
+          "order_user_id",
+          "order_created_at",
+          "order_shipping_name",
+          "order_shipping_address"
+        ],
+        "ui": {
+          "x": 482.84944999999993,
+          "y": 62.028549999999996
+        }
+      },
+      "products": {
+        "id": "products",
+        "name": "products",
+        "columnIds": [
+          "product_id",
+          "product_name",
+          "product_brand",
+          "product_category_id",
+          "product_price",
+          "product_stock",
+          "product_description",
+          "product_specs",
+          "product_image_url"
+        ],
+        "ui": {
+          "x": 494.84944999999993,
+          "y": 292.02855
+        }
+      },
+      "users": {
+        "id": "users",
+        "name": "users",
+        "comment": "Proposed; not yet implemented",
+        "columnIds": [
+          "user_id",
+          "user_email",
+          "user_password_hash",
+          "user_failed_attempts",
+          "user_lock_until"
+        ],
+        "ui": {
+          "x": -88.15055000000007,
+          "y": 146.02855
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "category_id": {
+        "id": "category_id",
+        "tableId": "categories",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 11
+      },
+      "category_name": {
+        "id": "category_name",
+        "tableId": "categories",
+        "name": "name",
+        "dataType": "varchar(80)",
+        "options": 12
+      },
+      "item_id": {
+        "id": "item_id",
+        "tableId": "order_items",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 11
+      },
+      "item_order_id": {
+        "id": "item_order_id",
+        "tableId": "order_items",
+        "name": "order_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "item_product_id": {
+        "id": "item_product_id",
+        "tableId": "order_items",
+        "name": "product_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "item_quantity": {
+        "id": "item_quantity",
+        "tableId": "order_items",
+        "name": "quantity",
+        "dataType": "integer",
+        "options": 8
+      },
+      "item_unit_price": {
+        "id": "item_unit_price",
+        "tableId": "order_items",
+        "name": "unit_price_at_purchase",
+        "comment": "Price snapshot at checkout",
+        "dataType": "decimal(10,2)",
+        "options": 8
+      },
+      "order_created_at": {
+        "id": "order_created_at",
+        "tableId": "orders",
+        "name": "created_at",
+        "dataType": "timestamp",
+        "options": 8
+      },
+      "order_id": {
+        "id": "order_id",
+        "tableId": "orders",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 11
+      },
+      "order_shipping_address": {
+        "id": "order_shipping_address",
+        "tableId": "orders",
+        "name": "shipping_address",
+        "dataType": "varchar(500)",
+        "options": 8
+      },
+      "order_shipping_name": {
+        "id": "order_shipping_name",
+        "tableId": "orders",
+        "name": "shipping_name",
+        "dataType": "varchar(255)",
+        "options": 8
+      },
+      "order_user_id": {
+        "id": "order_user_id",
+        "tableId": "orders",
+        "name": "user_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "product_brand": {
+        "id": "product_brand",
+        "tableId": "products",
+        "name": "brand",
+        "dataType": "varchar(100)",
+        "options": 8
+      },
+      "product_category_id": {
+        "id": "product_category_id",
+        "tableId": "products",
+        "name": "category_id",
+        "dataType": "bigint",
+        "options": 8
+      },
+      "product_description": {
+        "id": "product_description",
+        "tableId": "products",
+        "name": "description",
+        "dataType": "varchar(2000)",
+        "options": 8
+      },
+      "product_id": {
+        "id": "product_id",
+        "tableId": "products",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 11
+      },
+      "product_image_url": {
+        "id": "product_image_url",
+        "tableId": "products",
+        "name": "image_url",
+        "dataType": "varchar(500)",
+        "options": 8
+      },
+      "product_name": {
+        "id": "product_name",
+        "tableId": "products",
+        "name": "name",
+        "dataType": "varchar(160)",
+        "options": 8
+      },
+      "product_price": {
+        "id": "product_price",
+        "tableId": "products",
+        "name": "price",
+        "dataType": "decimal(10,2)",
+        "options": 8
+      },
+      "product_specs": {
+        "id": "product_specs",
+        "tableId": "products",
+        "name": "specs",
+        "dataType": "varchar(4000)",
+        "options": 8
+      },
+      "product_stock": {
+        "id": "product_stock",
+        "tableId": "products",
+        "name": "stock",
+        "dataType": "integer",
+        "options": 8
+      },
+      "user_email": {
+        "id": "user_email",
+        "tableId": "users",
+        "name": "email",
+        "dataType": "varchar(255)",
+        "options": 12
+      },
+      "user_failed_attempts": {
+        "id": "user_failed_attempts",
+        "tableId": "users",
+        "name": "failed_attempts",
+        "dataType": "integer",
+        "options": 8
+      },
+      "user_id": {
+        "id": "user_id",
+        "tableId": "users",
+        "name": "id",
+        "dataType": "bigint",
+        "options": 11
+      },
+      "user_lock_until": {
+        "id": "user_lock_until",
+        "tableId": "users",
+        "name": "lock_until",
+        "dataType": "timestamp",
+        "options": 0
+      },
+      "user_password_hash": {
+        "id": "user_password_hash",
+        "tableId": "users",
+        "name": "password_hash",
+        "dataType": "varchar(255)",
+        "options": 8
+      }
+    },
+    "relationshipEntities": {
+      "category_products": {
+        "id": "category_products",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "categories",
+          "columnIds": [
+            "category_id"
+          ]
+        },
+        "end": {
+          "tableId": "products",
+          "columnIds": [
+            "product_category_id"
+          ]
+        }
+      },
+      "order_items_order": {
+        "id": "order_items_order",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "orders",
+          "columnIds": [
+            "order_id"
+          ]
+        },
+        "end": {
+          "tableId": "order_items",
+          "columnIds": [
+            "item_order_id"
+          ]
+        }
+      },
+      "product_order_items": {
+        "id": "product_order_items",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "products",
+          "columnIds": [
+            "product_id"
+          ]
+        },
+        "end": {
+          "tableId": "order_items",
+          "columnIds": [
+            "item_product_id"
+          ]
+        }
+      },
+      "user_orders": {
+        "id": "user_orders",
+        "relationshipType": 4,
+        "onDelete": 1,
+        "onUpdate": 1,
+        "start": {
+          "tableId": "users",
+          "columnIds": [
+            "user_id"
+          ]
+        },
+        "end": {
+          "tableId": "orders",
+          "columnIds": [
+            "order_user_id"
+          ]
+        }
+      }
+    }
+  }
+}
