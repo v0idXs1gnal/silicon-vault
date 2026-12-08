@@ -5,8 +5,13 @@ Full-stack Spring Boot MVC storefront for PC hardware components.
 This project is a work in progress. This README describes the current
 direction and will evolve alongside the implementation.
 
+## Implemented Features
+- Browse products at `/products`, ordered by name
+- View product categories, descriptions, specifications, prices, and stock
+- Seed an initial catalog when the products table is empty
+
 ## Planned Features
-- Browse and search products
+- Search and filter products
 - Manage a shopping basket
 - Create an account and sign in
 - Complete checkout and view order history
@@ -14,8 +19,28 @@ direction and will evolve alongside the implementation.
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt
 - **Frontend:** Thymeleaf, HTML5, CSS3, JavaScript
-- **Database:** H2 (relational, intended to be file-backed)
+- **Database:** H2 (file-backed relational database)
 - **Testing:** JUnit 5, MockMVC
+
+## Running the Application
+
+Start the application with the Maven wrapper:
+
+```powershell
+.\mvnw spring-boot:run
+```
+
+If you need to limit memory use, you can run:
+
+```powershell
+.\mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-Xmx256m -Xms64m"
+```
+
+Visit `http://localhost:8080/products` to browse the catalog.
+
+The default H2 database is stored locally in `data/` and is not committed to Git.
+When the products table is empty, the application seeds an initial catalog.
+Once the products exist, the seeder skips the catalog to avoid duplicating them.
 
 ## Architecture
 

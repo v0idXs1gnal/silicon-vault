@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - Silicon Vault</title>
+</head>
+
+<body>
+  <main>
+    <h1>Products</h1>
+    <!-- Display the list of products and their details -->
+    <article th:each="product : ${products}">
+      <h2 th:text="${product.name}">Product name</h2>
+      <p>Brand: <span th:text="${product.brand}">Brand</span></p>
+      <p>Category: <span th:text="${product.category.name}">Category</span></p>
+      <p th:text="${product.description}">Product description</p>
+      <p>Specifications: <span th:text="${product.specs}">Specifications</span></p>
+      <p>Price: $<span th:text="${product.price}">0.00</span></p>
+      <p>Stock: <span th:text="${product.stock}">0</span></p>
+    </article>
+  </main>
+</body>
+
+</html>
