@@ -6,15 +6,15 @@ This project is a work in progress. This README describes the current
 direction and will evolve alongside the implementation.
 
 ## Implemented Features
-- Browse products at `/products`, ordered by name
-- View product categories, descriptions, specifications, prices, and stock
-- Seed an initial catalog when the products table is empty
+- Product browsing
+- Product-name search and category filtering
 
 ## Planned Features
-- Search and filter products
-- Manage a shopping basket
-- Create an account and sign in
-- Complete checkout and view order history
+- Additional product filters and detail pages
+- Storefront layout and styling
+- Shopping basket
+- Customer accounts and sign-in
+- Checkout and order history
 
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt

@@ -16,13 +16,13 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 	List<Product> findAllByOrderByNameAsc();
 
 	@EntityGraph(attributePaths = "category")
-	List<Product> findByCategory(Category category);
+	List<Product> findByCategoryOrderByNameAsc(Category category);
 
 	@EntityGraph(attributePaths = "category")
-	List<Product> findByNameContainingIgnoreCase(String name);
+	List<Product> findByNameContainingIgnoreCaseOrderByNameAsc(String name);
 
 	@EntityGraph(attributePaths = "category")
-	List<Product> findByCategoryAndNameContainingIgnoreCase(Category category, String name);
+	List<Product> findByCategoryAndNameContainingIgnoreCaseOrderByNameAsc(Category category, String name);
 
 	@EntityGraph(attributePaths = "category")
 	List<Product> findByStockGreaterThan(Integer minimumStock);
