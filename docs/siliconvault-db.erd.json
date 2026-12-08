@@ -109,7 +109,6 @@
       "users": {
         "id": "users",
         "name": "users",
-        "comment": "Proposed; not yet implemented",
         "columnIds": [
           "user_id",
           "user_email",
