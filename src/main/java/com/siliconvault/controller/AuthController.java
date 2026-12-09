@@ -8,9 +8,12 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.siliconvault.dto.LoginForm;
 import com.siliconvault.dto.UserRegistrationForm;
 import com.siliconvault.service.UserService;
 
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 @Controller
@@ -32,7 +35,7 @@ public class AuthController {
     // Handles user registration, validating the form and checking for existing email.
     @PostMapping("/register")
     public String registerUser(@Valid @ModelAttribute("registrationForm") UserRegistrationForm form,
-            BindingResult result, 
+            BindingResult result,
             RedirectAttributes redirectAttributes) {
         
         if (result.hasErrors()) {
@@ -45,6 +48,41 @@ public class AuthController {
         }
 
         redirectAttributes.addFlashAttribute("successMessage", "Your account has been created.");
-        return "redirect:/register"; // Redirect to the registration page with a success message after successful registration.
+        return "redirect:/login"; // Redirect to the login form with a success message after successful registration.
+    }
+
+    // Displays the login form.
+    @GetMapping("/login")
+    public String showLoginForm(Model model) {
+        model.addAttribute("loginForm", new LoginForm());
+        return "login";
+    }
+
+    // Verifies credentials and stores the user's id in the session.
+    @PostMapping("/login")
+    public String login(@Valid @ModelAttribute("loginForm") LoginForm form,
+            BindingResult result, HttpSession session, HttpServletRequest request) {
+
+        if (result.hasErrors()) {
+            return "login";
+        }
+
+        var user = userService.authenticate(form.getEmail(), form.getPassword());
+        if (user.isEmpty()) {
+            // Generic message to prevent revealing which accounts exist.
+            result.reject("login.invalid", "Invalid email or password.");
+            return "login";
+        }
+
+        request.changeSessionId(); // Prevents session fixation.
+        request.getSession().setAttribute("userId", user.get().getId());
+        return "redirect:/products";
+    }
+
+    // Ends the session.
+    @PostMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
     }
 }

@@ -22,6 +22,12 @@ public class ProductController {
         this.categoryRepository = categoryRepository;
     }
 
+    // Sends the site root to the product catalog until a dedicated landing page exists.
+    @GetMapping("/")
+    public String home() {
+        return "redirect:/products";
+    }
+
     // Retrieves products, optionally filtering by name and category, sorted alphabetically.
     @GetMapping("/products")
     public String showProducts(

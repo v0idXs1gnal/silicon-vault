@@ -1,6 +1,9 @@
 package com.siliconvault.service;
 
+import java.nio.charset.StandardCharsets;
+
 import java.util.Locale;
+import java.util.Optional;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -26,7 +29,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Checks for an existing account without treating email capitalization as significant.
+    // Checks for an existing account during registration without treating email capitalization as significant.
     public boolean isEmailRegistered(String email) {
         return userRepository.existsByEmailIgnoreCase(email);
     }
@@ -44,5 +47,15 @@ public class UserService {
         User newUser = new User(email, passwordHash);
         userRepository.save(newUser);
         return true;
+    }
+
+    // Login method that checks if the provided email and password match a registered user. Returns User if successful.
+    public Optional<User> authenticate(String email, String rawPassword) {
+        // Prevents processing passwords longer than 72 bytes since BCrypt cannot handle them.
+        if (rawPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
+            return Optional.empty();
+        }
+        return userRepository.findByEmailIgnoreCase(email)
+                .filter(user -> passwordEncoder.matches(rawPassword, user.getPasswordHash()));
     }
 }

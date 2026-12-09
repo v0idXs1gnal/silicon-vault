@@ -9,12 +9,13 @@ direction and will evolve alongside the implementation.
 - Product browsing
 - Product-name search and category filtering
 - Customer registration
+- Customer sign-in and session-based logout
 
 ## Planned Features
 - Additional product filters and detail pages
 - Storefront layout and styling
 - Shopping basket
-- Customer sign-in
+- Login lockout and route protection
 - Checkout and order history
 
 ## Tech Stack
@@ -37,7 +38,7 @@ If you need to limit memory use, you can run:
 .\mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-Xmx256m -Xms64m"
 ```
 
-Visit `http://localhost:8080/products` to browse the catalog.
+Visit `http://localhost:8080/` to browse the catalog.
 
 The default H2 database is stored locally in `data/` and is not committed to Git.
 When the products table is empty, the application seeds an initial catalog.
