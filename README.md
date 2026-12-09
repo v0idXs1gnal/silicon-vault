@@ -8,19 +8,20 @@ direction and will evolve alongside the implementation.
 ## Implemented Features
 - Product browsing
 - Product-name search and category filtering
+- Customer registration
 
 ## Planned Features
 - Additional product filters and detail pages
 - Storefront layout and styling
 - Shopping basket
-- Customer accounts and sign-in
+- Customer sign-in
 - Checkout and order history
 
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt
 - **Frontend:** Thymeleaf, HTML5, CSS3, JavaScript
 - **Database:** H2 (file-backed relational database)
-- **Testing:** JUnit 5, MockMVC
+- **Testing:** JUnit, MockMVC
 
 ## Running the Application
 
