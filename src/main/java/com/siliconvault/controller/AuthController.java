@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.siliconvault.dto.LoginForm;
+import com.siliconvault.dto.LoginResult;
 import com.siliconvault.dto.UserRegistrationForm;
 import com.siliconvault.service.UserService;
 
@@ -37,7 +38,7 @@ public class AuthController {
     public String registerUser(@Valid @ModelAttribute("registrationForm") UserRegistrationForm form,
             BindingResult result,
             RedirectAttributes redirectAttributes) {
-        
+
         if (result.hasErrors()) {
             return "register"; // Return to the registration form if validation fails.
         }
@@ -58,7 +59,7 @@ public class AuthController {
         return "login";
     }
 
-    // Verifies credentials and stores the user's id in the session.
+    // Authenticates the submitted credentials; on success, rotates the session ID and stores the user ID.
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("loginForm") LoginForm form,
             BindingResult result, HttpSession session, HttpServletRequest request) {
@@ -67,15 +68,21 @@ public class AuthController {
             return "login";
         }
 
-        var user = userService.authenticate(form.getEmail(), form.getPassword());
-        if (user.isEmpty()) {
-            // Generic message to prevent revealing which accounts exist.
-            result.reject("login.invalid", "Invalid email or password.");
+        LoginResult loginResult = userService.authenticate(form.getEmail(), form.getPassword());
+        
+        // Handle the login result and provide appropriate feedback to the user.
+        if (loginResult.status() == LoginResult.Status.LOCKED) {
+            result.reject("login.locked", "Account temporarily locked. Try again in 15 minutes or less."); // Account locked
+            return "login";
+        }
+
+        if (loginResult.status() == LoginResult.Status.INVALID_CREDENTIALS) {
+            result.reject("login.invalid", "Invalid email or password."); // Invalid credemtials
             return "login";
         }
 
         request.changeSessionId(); // Prevents session fixation.
-        request.getSession().setAttribute("userId", user.get().getId());
+        request.getSession().setAttribute("userId", loginResult.userId()); // Succesful login
         return "redirect:/products";
     }
 

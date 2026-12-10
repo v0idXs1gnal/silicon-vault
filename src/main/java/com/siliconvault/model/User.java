@@ -74,4 +74,17 @@ public class User {
     public LocalDateTime getLockUntil() {
         return lockUntil;
     }
+
+    public void incrementFailedAttempts() {
+        failedAttempts++;
+    }
+
+    public void lockUntil (LocalDateTime time) {
+        lockUntil = time;
+    }
+
+    public void resetFailedAttempts() {
+        failedAttempts = 0;
+        lockUntil = null;
+    }
 }

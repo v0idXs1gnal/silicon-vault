@@ -10,12 +10,13 @@ direction and will evolve alongside the implementation.
 - Product-name search and category filtering
 - Customer registration
 - Customer sign-in and session-based logout
+- Temporary login lockout after repeated failed attempts
 
 ## Planned Features
 - Additional product filters and detail pages
 - Storefront layout and styling
 - Shopping basket
-- Login lockout and route protection
+- Route protection
 - Checkout and order history
 
 ## Tech Stack

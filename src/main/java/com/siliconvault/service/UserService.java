@@ -1,7 +1,7 @@
 package com.siliconvault.service;
 
+import java.time.LocalDateTime;
 import java.nio.charset.StandardCharsets;
-
 import java.util.Locale;
 import java.util.Optional;
 
@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
+import com.siliconvault.dto.LoginResult;
 import com.siliconvault.dto.UserRegistrationForm;
 import com.siliconvault.model.User;
 import com.siliconvault.repository.UserRepository;
@@ -49,13 +50,44 @@ public class UserService {
         return true;
     }
 
-    // Login method that checks if the provided email and password match a registered user. Returns User if successful.
-    public Optional<User> authenticate(String email, String rawPassword) {
-        // Prevents processing passwords longer than 72 bytes since BCrypt cannot handle them.
-        if (rawPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
-            return Optional.empty();
+    // Authenticates a user and applies a temporary lock after repeated failures.
+    public LoginResult authenticate(String email, String rawPassword) {
+        Optional<User> found = userRepository.findByEmailIgnoreCase(email);
+        if (found.isEmpty()) {
+            return new LoginResult(LoginResult.Status.INVALID_CREDENTIALS, null);
         }
-        return userRepository.findByEmailIgnoreCase(email)
-                .filter(user -> passwordEncoder.matches(rawPassword, user.getPasswordHash()));
+
+        User user = found.get();
+        LocalDateTime now = LocalDateTime.now();
+
+        // Reject login attempts while the account is temporarily locked.
+        if (user.getLockUntil() != null) {
+            if (user.getLockUntil().isAfter(now)) {
+                return new LoginResult(LoginResult.Status.LOCKED, null);
+            }
+            // The lock has expired, so allow a fresh set of attempts.
+            user.resetFailedAttempts();
+        }
+
+        // BCrypt only supports passwords up to 72 UTF-8 bytes.
+        boolean passwordValid = rawPassword.getBytes(StandardCharsets.UTF_8).length <= 72
+                && passwordEncoder.matches(rawPassword, user.getPasswordHash());
+
+        if (passwordValid) {
+            // Successful authentication clears the failed-attempt counter.
+            user.resetFailedAttempts();
+            userRepository.save(user);
+            return new LoginResult(LoginResult.Status.SUCCESS, user.getId());
+        }
+
+        // Increment the failed-attempt counter and lock the account if necessary.
+        user.incrementFailedAttempts();
+        if (user.getFailedAttempts() >= 5) {
+            user.lockUntil(LocalDateTime.now().plusMinutes(15));
+            userRepository.save(user);
+            return new LoginResult(LoginResult.Status.LOCKED, null);
+        }
+        userRepository.save(user);
+        return new LoginResult(LoginResult.Status.INVALID_CREDENTIALS, null);
     }
 }
