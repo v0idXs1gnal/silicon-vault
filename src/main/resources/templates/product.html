@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${product.name} + ' - Silicon Vault'">Product - Silicon Vault</title>
+</head>
+<body>
+    <main>
+        <!-- Back to products link -->
+        <a th:href="@{/products}">Back to products</a>
+
+        <!-- Product name-->
+        <h1 th:text="${product.name}">Product name</h1>
+
+        <!-- Product details -->
+        <p>Brand: <span th:text="${product.brand}"></span></p>
+        <p>Category: <span th:text="${product.category.name}"></span></p>
+        <p th:text="${product.description}"></p>
+        <p>Specifications: <span th:text="${product.specs}"></span></p>
+        <p>Price: $<span th:text="${product.price}"></span></p>
+        <p>Stock: <span th:text="${product.stock}"></span></p>
+    </main>
+</body>
+</html>

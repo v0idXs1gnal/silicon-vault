@@ -11,9 +11,10 @@ direction and will evolve alongside the implementation.
 - Customer registration
 - Customer sign-in and session-based logout
 - Temporary login lockout after repeated failed attempts
+- Product detail pages
 
 ## Planned Features
-- Additional product filters and detail pages
+- Additional product filters
 - Storefront layout and styling
 - Shopping basket
 - Route protection

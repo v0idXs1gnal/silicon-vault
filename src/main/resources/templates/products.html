@@ -37,7 +37,9 @@
 
     <!-- Display the list of products and their details -->
     <article th:each="product : ${products}">
-      <h2 th:text="${product.name}">Product name</h2>
+      <h2>
+        <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}">Product name</a>
+      </h2>
       <p>Brand: <span th:text="${product.brand}">Brand</span></p>
       <p>Category: <span th:text="${product.category.name}">Category</span></p>
       <p th:text="${product.description}">Product description</p>
