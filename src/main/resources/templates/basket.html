@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basket - Silicon Vault</title>
+</head>
+
+<body>
+  <main>
+    <!-- Back to products link -->
+    <a th:href="@{/products}">Back to products</a>
+
+    <h1>Your Basket</h1>
+
+    <!-- Empty basket message -->
+    <p th:if="${#lists.isEmpty(products)}">Your basket is empty.</p>
+    
+    <!-- Display the list of products in the basket -->
+    <article th:each="product : ${products}">
+      <h2 th:text="${product.name}">Product name</h2>
+      <p>Price: $<span th:text="${product.price}"></span></p>
+      <p>Quantity: <span th:text="${basket.items[product.id]}"></span></p>
+
+      <!-- Remove item from basket button -->
+      <form th:action="@{/basket/remove/{productId}(productId=${product.id})}" method="post">
+        <button type="submit">Remove</button>
+      </form>
+    </article>
+  </main>
+
+</html>

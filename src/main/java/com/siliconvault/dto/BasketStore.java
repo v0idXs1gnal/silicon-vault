@@ -1,0 +1,20 @@
+package com.siliconvault.dto;
+
+import java.util.HashMap;
+import java.util.Map;
+
+// DTO for managing shopping baskets for both guest users and logged-in users.
+public class BasketStore {
+
+    private final Basket guestBasket = new Basket();
+    private final Map<Long, Basket> userBaskets = new HashMap<>();
+
+    // Retrieves the appropriate basket based on the user's login status.
+    public Basket getBasket(Long userId) {
+        if (userId == null) {
+            return guestBasket;
+        }
+        
+        return userBaskets.computeIfAbsent(userId, id -> new Basket());
+    }
+}

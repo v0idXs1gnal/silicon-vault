@@ -12,11 +12,12 @@ direction and will evolve alongside the implementation.
 - Customer sign-in and session-based logout
 - Temporary login lockout after repeated failed attempts
 - Product detail pages
+- Session-based shopping basket (separate baskets per user within a browser session)
 
 ## Planned Features
 - Additional product filters
 - Storefront layout and styling
-- Shopping basket
+- Basket quantity changes and subtotal
 - Route protection
 - Checkout and order history
 

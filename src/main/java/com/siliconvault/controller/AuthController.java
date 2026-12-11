@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.siliconvault.dto.BasketStore;
 import com.siliconvault.dto.LoginForm;
 import com.siliconvault.dto.LoginResult;
 import com.siliconvault.dto.UserRegistrationForm;
@@ -69,7 +70,7 @@ public class AuthController {
         }
 
         LoginResult loginResult = userService.authenticate(form.getEmail(), form.getPassword());
-        
+
         // Handle the login result and provide appropriate feedback to the user.
         if (loginResult.status() == LoginResult.Status.LOCKED) {
             result.reject("login.locked", "Account temporarily locked. Try again in 15 minutes or less."); // Account locked
@@ -88,8 +89,13 @@ public class AuthController {
 
     // Ends the session.
     @PostMapping("/logout")
-    public String logout(HttpSession session) {
+    public String logout(HttpSession session, HttpServletRequest request) {
+        BasketStore store = (BasketStore) session.getAttribute("basketStore");
         session.invalidate();
+
+        if (store != null) {
+            request.getSession().setAttribute("basketStore", store); // Preserve all baskets across logout.
+        }
         return "redirect:/login";
     }
 }
