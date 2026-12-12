@@ -1,5 +1,6 @@
 package com.siliconvault.controller;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -56,6 +58,7 @@ public class BasketController {
     @GetMapping("/basket")
     public String showBasket(HttpSession session, Model model) {
         Basket basket = currentBasket(session);
+        BigDecimal subtotal = BigDecimal.ZERO;
 
         // Retrieve the products in the basket to display their details.
         List<Product> products = new ArrayList<>();
@@ -63,11 +66,44 @@ public class BasketController {
             Product product = productRepository.findById(productId)
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
             products.add(product);
+
+            // Calculate the subtotal for the basket.
+            int quantity = basket.getItems().get(productId);
+            subtotal = subtotal.add(product.getPrice().multiply(BigDecimal.valueOf(quantity)));
         }
 
         model.addAttribute("basket", basket);
         model.addAttribute("products", products);
+        model.addAttribute("subtotal", subtotal);
         return "basket";
+    }
+
+    // Handles updating the quantity of an item in the shopping basket, ensuring it does not exceed stock.
+    @PostMapping("/basket/update/{productId}")
+    public String updateQuantity(@PathVariable("productId") Long productId,
+            @RequestParam("quantity") int quantity, HttpSession session, RedirectAttributes redirectAttributes) {
+
+        Basket basket = currentBasket(session);
+
+        // Check if the product is in the basket before attempting to update its quantity.
+        if (!basket.getItems().containsKey(productId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Basket item not found");
+        }
+
+        // Check if the product exists in the database
+        Product product = productRepository.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
+
+        // Validate the requested quantity against the product's stock.
+        if (quantity < 1 || quantity > product.getStock()) {
+            redirectAttributes.addFlashAttribute("basketMessage",
+                    "Quantity must be at least 1 and cannot exceed available stock.");
+            return "redirect:/basket";
+        }
+
+        // Update the quantity of the product in the basket.
+        basket.updateQuantity(productId, quantity);
+        return "redirect:/basket";
     }
 
     // Handles removing an item from the shopping basket.

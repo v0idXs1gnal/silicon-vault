@@ -12,14 +12,16 @@ direction and will evolve alongside the implementation.
 - Customer sign-in and session-based logout
 - Temporary login lockout after repeated failed attempts
 - Product detail pages
-- Session-based shopping basket (separate baskets per user within a browser session)
+- Session-based shopping basket with quantity updates and subtotal (separate baskets per user within a browser session)
 
 ## Planned Features
-- Additional product filters
+- Route protection for checkout and profile
+- Guest basket carry-over at sign-in
+- Transactional checkout with stock decrement and price snapshots
+- Customer profile and order history
 - Storefront layout and styling
-- Basket quantity changes and subtotal
-- Route protection
-- Checkout and order history
+- Automated tests for checkout and web layer
+- Additional product filters
 
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt

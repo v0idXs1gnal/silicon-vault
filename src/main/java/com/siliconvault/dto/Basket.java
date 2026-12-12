@@ -20,6 +20,11 @@ public class Basket {
         items.put(productId, quantity + 1);
     }
 
+    // Updates the quantity of an existing basket item.
+    public void updateQuantity(Long productId, int quantity) {
+        items.put(productId, quantity);
+    }
+    
     // Removes an item from the basket.
     public void removeItem(Long productId) {
         items.remove(productId);

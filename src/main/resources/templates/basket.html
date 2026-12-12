@@ -13,21 +13,35 @@
     <a th:href="@{/products}">Back to products</a>
 
     <h1>Your Basket</h1>
+    <!-- Display any messages related to the basket -->
+    <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
 
     <!-- Empty basket message -->
     <p th:if="${#lists.isEmpty(products)}">Your basket is empty.</p>
-    
-    <!-- Display the list of products in the basket -->
+
+    <!-- Display each product currently in the basket and the price -->
     <article th:each="product : ${products}">
       <h2 th:text="${product.name}">Product name</h2>
       <p>Price: $<span th:text="${product.price}"></span></p>
-      <p>Quantity: <span th:text="${basket.items[product.id]}"></span></p>
+
+      <!-- Display the quantity of the product in the basket -->
+      <form th:action="@{/basket/update/{productId}(productId=${product.id})}" method="post">
+        <label>
+          Quantity:
+          <input type="number" name="quantity" min="1" th:max="${product.stock}" th:value="${basket.items[product.id]}" required>
+        </label>
+        <button type="submit">Update</button>
+      </form>
 
       <!-- Remove item from basket button -->
       <form th:action="@{/basket/remove/{productId}(productId=${product.id})}" method="post">
         <button type="submit">Remove</button>
       </form>
     </article>
+
+    <!-- Display the subtotal of the basket -->
+    <p>Subtotal: $<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">0.00</span></p>
   </main>
+</body>
 
 </html>
