@@ -58,7 +58,6 @@
       "order_items": {
         "id": "order_items",
         "name": "order_items",
-        "comment": "Proposed; not yet implemented",
         "columnIds": [
           "item_id",
           "item_order_id",
@@ -74,7 +73,6 @@
       "orders": {
         "id": "orders",
         "name": "orders",
-        "comment": "Proposed; not yet implemented",
         "columnIds": [
           "order_id",
           "order_user_id",
