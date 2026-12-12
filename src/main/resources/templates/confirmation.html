@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Confirmed - Silicon Vault</title>
+</head>
+
+<body>
+  <main>
+    <h1>Thank you for your order</h1>
+
+    <!-- Display order confirmation details -->
+    <p>Order #<span th:text="${orderId}">1</span> has been placed.</p>
+    <p>Total: $<span th:text="${#numbers.formatDecimal(orderTotal, 1, 2)}">0.00</span></p>
+
+    <!-- Link to continue shopping -->
+    <a th:href="@{/products}">Continue shopping</a>
+  </main>
+</body>
+
+</html>

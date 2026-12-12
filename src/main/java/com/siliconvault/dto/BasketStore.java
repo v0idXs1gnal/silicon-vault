@@ -3,6 +3,8 @@ package com.siliconvault.dto;
 import java.util.HashMap;
 import java.util.Map;
 
+import jakarta.servlet.http.HttpSession;
+
 // DTO for managing shopping baskets for both guest users and logged-in users.
 public class BasketStore {
 
@@ -26,5 +28,15 @@ public class BasketStore {
                 userBasket.updateQuantity(productId, userBasket.getItems().getOrDefault(productId, 0) + quantity));
 
         guestBasket.clear(); // Clear the guest basket after merging.
+    }
+
+    // Returns the store held in the session, creating it if needed.
+    public static BasketStore fromSession(HttpSession session) {
+        BasketStore store = (BasketStore) session.getAttribute("basketStore");
+        if (store == null) {
+            store = new BasketStore();
+            session.setAttribute("basketStore", store); 
+        }
+        return store;
     }
 }

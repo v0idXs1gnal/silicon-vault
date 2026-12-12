@@ -41,6 +41,9 @@
 
     <!-- Display the subtotal of the basket -->
     <p>Subtotal: $<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">0.00</span></p>
+
+    <!-- Link to proceed to checkout -->
+    <a th:if="${!#lists.isEmpty(products)}" th:href="@{/checkout}">Proceed to checkout</a>
   </main>
 </body>
 

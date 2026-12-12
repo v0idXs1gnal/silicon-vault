@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Silicon Vault</title>
+</head>
+
+<body>
+  <main>
+    <!-- Link back to the basket -->
+    <a th:href="@{/basket}">Back to basket</a>
+    <h1>Checkout</h1>
+
+    <!-- Order review -->
+    <article th:each="product : ${products}">
+      <h2 th:text="${product.name}">Product name</h2>
+      <p>Price: $<span th:text="${product.price}"></span></p>
+      <p>Quantity: <span th:text="${basket.items[product.id]}"></span></p>
+    </article>
+    <p>Subtotal: $<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">0.00</span></p>
+
+    <!-- Shipping details -->
+    <form th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+      <p th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+
+      <label for="shippingName">Shipping name</label>
+      <input type="text" id="shippingName" th:field="*{shippingName}">
+      <p th:if="${#fields.hasErrors('shippingName')}" th:errors="*{shippingName}"></p>
+
+      <label for="shippingAddress">Shipping address</label>
+      <input type="text" id="shippingAddress" th:field="*{shippingAddress}">
+      <p th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></p>
+
+      <!-- Submit button for the checkout form -->
+      <button type="submit">Place order</button>
+    </form>
+  </main>
+</body>
+
+</html>

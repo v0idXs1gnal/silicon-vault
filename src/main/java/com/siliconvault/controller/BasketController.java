@@ -120,13 +120,8 @@ public class BasketController {
         return "redirect:/basket";
     }
 
-    // Returns the basket for the current user or guest, creating the store if needed.
+    // Retrieves the current basket for the user, whether they are logged in or a guest.
     private Basket currentBasket(HttpSession session) {
-        BasketStore store = (BasketStore) session.getAttribute("basketStore");
-        if (store == null) {
-            store = new BasketStore();
-            session.setAttribute("basketStore", store);
-        }
-        return store.getBasket((Long) session.getAttribute("userId"));
+        return BasketStore.fromSession(session).getBasket((Long) session.getAttribute("userId"));
     }
 }
