@@ -13,10 +13,10 @@ direction and will evolve alongside the implementation.
 - Temporary login lockout after repeated failed attempts
 - Product detail pages
 - Session-based shopping basket with quantity updates and subtotal (separate baskets per user within a browser session)
+- Guest basket merges into the user's basket at sign-in
 
 ## Planned Features
 - Route protection for checkout and profile
-- Guest basket carry-over at sign-in
 - Transactional checkout with stock decrement and price snapshots
 - Customer profile and order history
 - Storefront layout and styling

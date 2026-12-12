@@ -17,4 +17,14 @@ public class BasketStore {
         
         return userBaskets.computeIfAbsent(userId, id -> new Basket());
     }
+
+    // Moves guest basket items into the user's basket, adding quantities for matching products.
+    public void mergeGuestIntoUser(Long userId) {
+        Basket userBasket = getBasket(userId);
+
+        guestBasket.getItems().forEach((productId, quantity) ->
+                userBasket.updateQuantity(productId, userBasket.getItems().getOrDefault(productId, 0) + quantity));
+
+        guestBasket.clear(); // Clear the guest basket after merging.
+    }
 }

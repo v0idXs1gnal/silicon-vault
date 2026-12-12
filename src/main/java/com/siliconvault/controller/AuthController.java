@@ -83,7 +83,15 @@ public class AuthController {
         }
 
         request.changeSessionId(); // Prevents session fixation.
-        request.getSession().setAttribute("userId", loginResult.userId()); // Succesful login
+        HttpSession newSession = request.getSession(); // Get the new session after ID change
+        newSession.setAttribute("userId", loginResult.userId()); // Succesful login
+
+        // Carry any guest basket items over to the user's basket.
+        BasketStore store = (BasketStore) session.getAttribute("basketStore");
+        if (store != null) {
+            store.mergeGuestIntoUser(loginResult.userId());
+        }
+
         return "redirect:/products";
     }
 

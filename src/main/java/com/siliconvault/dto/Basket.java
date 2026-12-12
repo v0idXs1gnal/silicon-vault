@@ -24,9 +24,14 @@ public class Basket {
     public void updateQuantity(Long productId, int quantity) {
         items.put(productId, quantity);
     }
-    
+
     // Removes an item from the basket.
     public void removeItem(Long productId) {
         items.remove(productId);
+    }
+
+    // Removes all items from the basket.
+    public void clear() {
+        items.clear();
     }
 }
