@@ -70,7 +70,7 @@ public class Order {
         items.add(item);
     }
 
-    // Calculates the total cost of the orde by summing the line totals of all items.
+    // Calculates the total cost of the order by summing the line totals of all items.
     public BigDecimal getTotal() {
         return items.stream()
                 .map(OrderItem::getLineTotal)
