@@ -14,9 +14,9 @@ direction and will evolve alongside the implementation.
 - Product detail pages
 - Session-based shopping basket with quantity updates and subtotal (separate baskets per user within a browser session)
 - Guest basket merges into the user's basket at sign-in
+- Route protection for checkout and profile (interceptor)
 
 ## Planned Features
-- Route protection for checkout and profile
 - Transactional checkout with stock decrement and price snapshots
 - Customer profile and order history
 - Storefront layout and styling
