@@ -16,9 +16,9 @@ direction and will evolve alongside the implementation.
 - Guest basket merges into the user's basket at sign-in
 - Route protection for checkout and profile (interceptor)
 - Transactional checkout with stock validation and price snapshots
+- Customer profile and order history
 
 ## Planned Features
-- Customer profile and order history
 - Storefront layout and styling
 - Automated tests for checkout and web layer
 - Additional product filters

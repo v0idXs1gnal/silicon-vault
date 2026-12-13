@@ -1,5 +1,6 @@
 package com.siliconvault.service;
 
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 
@@ -43,11 +44,11 @@ public class OrderService {
 
         Order order = new Order(user, shippingName, shippingAddress);
 
-        // Products are locked in ID order so concurrent checkouts can't deadlock each other.
+        // Lock products in ID order to reduce the risk of deadlocks during concurrent checkouts.
         for (Long productId : new TreeSet<>(basketItems.keySet())) {
             int quantity = basketItems.get(productId);
 
-            // Lock the product row for update to prevent concurrent checkouts from overselling stock.
+            // Lock the product row for update to mitigate concurrent checkouts from overselling stock.
             Product product = productRepository.findByIdForUpdate(productId)
                     .orElseThrow(() -> new IllegalArgumentException("Product no longer exists."));
 
@@ -63,5 +64,14 @@ public class OrderService {
 
         // Save the order and its items.
         return orderRepository.save(order);
+    }
+
+    // Retrieves the order history for a user, ordered from newest to oldest.
+    @Transactional(readOnly = true)
+    public List<Order> getOrderHistory(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalStateException("User not found."));
+
+        return orderRepository.findByUserOrderByCreatedAtDesc(user);
     }
 }
