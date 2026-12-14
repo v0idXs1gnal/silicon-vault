@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Silicon Vault</title>
+</head>
+
+<body>
+  <header>
+    <!-- Main navigation bar -->
+    <nav aria-label="Main navigation">
+      <!-- Navigation links -->
+      <a th:href="@{/}">Silicon Vault</a>
+      <a th:href="@{/products}">Products</a>
+      <a th:href="@{/basket}">Basket</a>
+      <!-- User actions -->
+      <a th:if="${session.userId == null}" th:href="@{/login}">Log in</a>
+      <a th:if="${session.userId == null}" th:href="@{/register}">Register</a>
+      <a th:if="${session.userId != null}" th:href="@{/profile}">Profile</a>
+      <!-- Logout button -->
+      <form th:if="${session.userId != null}" th:action="@{/logout}" method="post">
+        <button type="submit">Log out</button>
+      </form>
+    </nav>
+
+    <!-- Search form -->
+    <form th:action="@{/products}" method="get" role="search">
+      <label for="search">Search products</label>
+      <input id="search" type="search" name="search">
+      <!-- Search button -->
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <!-- Main landing page content -->
+  <main>
+    <h1>Silicon Vault — Quality components for every build</h1>
+    <p>Explore a carefully selected range of PC components for your next project.</p>
+    <!-- Call to action -->
+    <a th:href="@{/products}">Browse products</a>
+  </main>
+</body>
+
+</html>

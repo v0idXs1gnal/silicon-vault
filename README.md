@@ -6,6 +6,7 @@ This project is a work in progress. This README describes the current
 direction and will evolve alongside the implementation.
 
 ## Implemented Features
+- Basic landing page
 - Product browsing
 - Product-name search and category filtering
 - Customer registration
@@ -21,7 +22,6 @@ direction and will evolve alongside the implementation.
 ## Planned Features
 - Storefront layout and styling
 - Additional product filters
-- Landing page
 
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt
