@@ -20,8 +20,8 @@ direction and will evolve alongside the implementation.
 
 ## Planned Features
 - Storefront layout and styling
-- Automated tests for checkout and web layer
 - Additional product filters
+- Landing page
 
 ## Tech Stack
 - **Backend:** Java, Spring Boot (Web, Data JPA, Validation), BCrypt
@@ -48,6 +48,18 @@ Visit `http://localhost:8080/` to browse the catalog.
 The default H2 database is stored locally in `data/` and is not committed to Git.
 When the products table is empty, the application seeds an initial catalog.
 Once the products exist, the seeder skips the catalog to avoid duplicating them.
+
+## Testing
+
+JUnit integration tests cover checkout, stock rollback and purchase-price
+snapshots. MockMVC tests check profile access for guests and signed-in users.
+These tests use in-memory H2 databases.
+
+Run these tests with:
+
+```powershell
+$env:MAVEN_OPTS='-Xmx256m -Xms64m'; .\mvnw -B test '-Dtest=OrderServiceTest,ProfileControllerTest' '-DargLine=-Xmx256m -Xms64m'
+```
 
 ## Architecture
 
