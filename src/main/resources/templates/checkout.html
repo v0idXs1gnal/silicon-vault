@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout - Silicon Vault</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
@@ -12,7 +13,7 @@
   <header>
     <nav th:replace="~{fragments/navigation :: navigation}"></nav>
   </header>
-  
+
   <main>
     <!-- Link back to the basket -->
     <a th:href="@{/basket}">Back to basket</a>
