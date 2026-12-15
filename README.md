@@ -19,10 +19,10 @@ direction and will evolve alongside the implementation.
 - Transactional checkout with stock validation and price snapshots
 - Customer profile and order history
 - Shared navigation and return to checkout after sign-in
+- Product-page quantity selector
 
 ## Planned Features
 - Responsive storefront layout and styling, including product images and a basket count
-- Product-page quantity selector
 - Additional product filters
 
 ## Tech Stack
