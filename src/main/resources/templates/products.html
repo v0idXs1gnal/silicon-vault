@@ -21,7 +21,7 @@
     <form class="catalog-filters" th:action="@{/products}" method="get">
       <div class="filter-field">
         <label for="search">Search products</label>
-        <input id="search" type="search" name="search" th:value="${search}">
+        <input id="search" type="search" name="search" th:value="${search}" placeholder="Search by product name...">
       </div>
       
       <!-- Category filter dropdown -->

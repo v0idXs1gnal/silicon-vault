@@ -40,9 +40,15 @@
 
         <!-- Add to basket button with quantity input -->
         <form class="product-purchase" th:if="${product.stock > 0}" th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">
-          <label for="quantity">Quantity</label>
-          <input type="number" id="quantity" name="quantity" min="1" th:max="${product.stock}" value="1" required>
-          <button type="submit">Add to basket</button>
+          <div class="purchase-controls">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" th:max="${product.stock}" value="1" required>
+            <button type="submit">Add to basket</button>
+          </div>
+          <!-- Display the selected quantity total using JavaScript. -->
+          <p id="quantity-total" th:attr="data-unit-price=${product.price}" hidden>
+            Selected total: $<span></span>
+          </p>
         </form>
         <!-- Out of stock message -->
         <p th:if="${product.stock == 0}">Out of stock.</p>

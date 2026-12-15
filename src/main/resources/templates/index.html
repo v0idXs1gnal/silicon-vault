@@ -16,7 +16,7 @@
     <!-- Search form -->
     <form th:action="@{/products}" method="get" role="search">
       <label for="search">Search products</label>
-      <input id="search" type="search" name="search">
+      <input id="search" type="search" name="search" th:value="${search}" placeholder="Search by product name...">
       <!-- Search button -->
       <button type="submit">Search</button>
     </form>

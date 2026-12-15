@@ -51,7 +51,7 @@ public class BasketController {
 
         // Add the product to the basket with the specified quantity.
         basket.addItem(productId, quantity);
-        redirectAttributes.addFlashAttribute("basketMessage", "Product added to basket.");
+        redirectAttributes.addFlashAttribute("basketMessage", "Added to basket.");
         return "redirect:/products/" + productId; // Redirect back to the product page.
     }
 
