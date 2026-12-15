@@ -42,7 +42,7 @@
 
         <!-- Remove item from basket button -->
         <form th:action="@{/basket/remove/{productId}(productId=${product.id})}" method="post">
-          <button type="submit">Remove</button>
+          <button class="remove-action" type="submit">Remove</button>
         </form>
       </div>
     </article>

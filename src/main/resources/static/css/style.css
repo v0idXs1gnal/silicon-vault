@@ -240,6 +240,16 @@ main .basket-actions form {
   width: 5rem;
 }
 
+.remove-action {
+  background: transparent;
+  border-color: #b85c65;
+  color: #ffabab;
+}
+
+.remove-action:hover {
+  background: #3a252d;
+}
+
 /* ---------- Keyboard focus ---------- */
 input:focus-visible,
 select:focus-visible,
@@ -276,11 +286,31 @@ article {
 /* ---------- Responsive adjustments ---------- */
 @media (max-width: 600px) {
   nav {
+    flex-wrap: wrap;
     gap: 0.75rem;
   }
 
-  nav > a:first-child {
+  nav .nav-brand {
     flex-basis: 100%;
+  }
+
+  .nav-primary,
+  .nav-account {
+    gap: 0.6rem;
+  }
+
+  nav a:not(.nav-brand),
+  nav button {
+    font-size: 0.875rem;
+    padding: 0.4rem 0;
+  }
+
+  .basket-actions form:first-child {
+    flex-basis: 100%;
+  }
+
+  .basket-actions input {
+    width: 4rem;
   }
 
   main {
