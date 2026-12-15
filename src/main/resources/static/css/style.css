@@ -8,9 +8,22 @@
   color: #e8edf5;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   line-height: 1.5;
+}
+
+/* ---------- Links ---------- */
+a {
+  color: #8fc7ff;
+}
+
+a:hover {
+  color: #c4e1ff;
 }
 
 /* ---------- Header and navigation ---------- */
@@ -23,14 +36,99 @@ header {
 nav {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  max-width: 1100px;
+  gap: 2rem;
+  max-width: 1068px;
   margin: auto;
+}
+
+nav .nav-brand {
+  color: #e8edf5;
+  font-size: 1.15rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-primary,
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-account {
+  margin-left: auto;
 }
 
 nav form {
   margin: 0;
+}
+
+nav a,
+nav button {
+  color: #c7d5e8;
+  text-decoration: none;
+}
+
+nav button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+nav a:hover,
+nav button:hover {
+  background: transparent;
+  color: #8fc7ff;
+}
+
+header > form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 1068px;
+  margin: 1rem auto 0;
+}
+
+header > form input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 24rem;
+}
+
+/* ---------- Home hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #191f2b, #101b2c);
+  border: 1px solid #303a4b;
+  border-radius: 0.75rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero h1 {
+  max-width: 22ch;
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+}
+
+.hero p {
+  max-width: 55ch;
+  margin: 0 0 1.5rem;
+  color: #c7d5e8;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.4rem;
+  background: #28649b;
+  color: white;
+  text-decoration: none;
+}
+
+.hero-cta:hover {
+  background: #3276b2;
+  color: white;
 }
 
 /* ---------- Page content ---------- */
@@ -38,6 +136,12 @@ main {
   max-width: 1100px;
   margin: 2rem auto;
   padding: 0 1rem;
+}
+
+main .product-purchase {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 article {
@@ -48,13 +152,20 @@ article {
   margin: 1rem 0;
 }
 
-/* ---------- Links ---------- */
-a {
-  color: #8fc7ff;
+/* ---------- Catalog filters ---------- */
+main .catalog-filters {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  max-width: none;
 }
 
-a:hover {
-  color: #c4e1ff;
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 14rem;
+  min-width: 0;
 }
 
 /* ---------- Forms and buttons ---------- */
@@ -77,6 +188,58 @@ button:hover {
   background: #5099d9;
 }
 
+.checkout-action {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #176b48;
+  border-radius: 0.4rem;
+  background: #176b48;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.checkout-action:hover {
+  background: #12543a;
+  border-color: #12543a;
+  color: white;
+}
+
+.login-action {
+  padding: 0.6rem 1.2rem;
+}
+
+.form-error {
+  color: #ff9b9b;
+  margin: 0;
+}
+
+/* ---------- Basket actions ---------- */
+.basket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+main .basket-actions form {
+  flex-direction: row;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+}
+
+.basket-actions label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.basket-actions input {
+  width: 5rem;
+}
+
 /* ---------- Keyboard focus ---------- */
 input:focus-visible,
 select:focus-visible,
@@ -84,4 +247,43 @@ button:focus-visible,
 a:focus-visible {
   outline: 2px solid #8fc7ff;
   outline-offset: 2px;
+}
+
+/* ---------- Responsive layout ---------- */
+
+main form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 32rem;
+}
+
+main input,
+main select {
+  max-width: 100%;
+}
+
+main input:not([type="number"]),
+main select {
+  width: 100%;
+}
+
+article {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive adjustments ---------- */
+@media (max-width: 600px) {
+  nav {
+    gap: 0.75rem;
+  }
+
+  nav > a:first-child {
+    flex-basis: 100%;
+  }
+
+  main {
+    margin: 1.5rem auto;
+  }
 }

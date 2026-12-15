@@ -29,18 +29,18 @@
 
     <!-- Shipping details -->
     <form th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
-      <p th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
+      <p class="form-error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></p>
 
       <label for="shippingName">Shipping name</label>
       <input type="text" id="shippingName" th:field="*{shippingName}">
-      <p th:if="${#fields.hasErrors('shippingName')}" th:errors="*{shippingName}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('shippingName')}" th:errors="*{shippingName}"></p>
 
       <label for="shippingAddress">Shipping address</label>
       <input type="text" id="shippingAddress" th:field="*{shippingAddress}">
-      <p th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('shippingAddress')}" th:errors="*{shippingAddress}"></p>
 
       <!-- Submit button for the checkout form -->
-      <button type="submit">Place order</button>
+      <button class="checkout-action" type="submit">Place order</button>
     </form>
   </main>
 </body>

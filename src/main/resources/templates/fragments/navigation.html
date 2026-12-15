@@ -1,16 +1,22 @@
 <nav xmlns:th="http://www.thymeleaf.org" th:fragment="navigation" aria-label="Main navigation">
+  <!-- Brand link to the home page -->
+  <a class="nav-brand" th:href="@{/}">Silicon Vault</a>
+
   <!-- Primary navigation links -->
-  <a th:href="@{/}">Silicon Vault</a>
-  <a th:href="@{/products}">Products</a>
-  <a th:href="@{/basket}">Basket</a>
+  <div class="nav-primary">
+    <a th:href="@{/products}">Products</a>
+  </div>
 
-  <!-- Guest account links -->
-  <a th:if="${session.userId == null}" th:href="@{/login}">Log in</a>
-  <a th:if="${session.userId == null}" th:href="@{/register}">Register</a>
+  <!-- Basket and account links -->
+  <div class="nav-account">
+    <a th:href="@{/basket}">Basket</a>
+    <a th:if="${session.userId == null}" th:href="@{/login}">Log In</a>
+    <a th:if="${session.userId == null}" th:href="@{/register}">Register</a>
 
-  <!-- Logged-in account links -->
-  <a th:if="${session.userId != null}" th:href="@{/profile}">Profile</a>
-  <form th:if="${session.userId != null}" th:action="@{/logout}" method="post">
-    <button type="submit">Log out</button>
-  </form>
+    <!-- Logged-in account links -->
+    <a th:if="${session.userId != null}" th:href="@{/profile}">Profile</a>
+    <form th:if="${session.userId != null}" th:action="@{/logout}" method="post">
+      <button type="submit">Log out</button>
+    </form>
+  </div>
 </nav>

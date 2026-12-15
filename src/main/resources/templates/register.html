@@ -21,19 +21,19 @@
     <form th:action="@{/register}" th:object="${registrationForm}" method="post">
       <label for="email">Email</label>
       <input id="email" type="email" th:field="*{email}" autocomplete="email">
-      <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
 
       <label for="password">Password</label>
       <!-- Password input field with validation error messages -->
       <input id="password" type="password" name="password" autocomplete="new-password">
-      <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
-      <p th:if="${#fields.hasErrors('passwordLengthValid')}" th:errors="*{passwordLengthValid}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('passwordLengthValid')}" th:errors="*{passwordLengthValid}"></p>
 
       <label for="confirmPassword">Confirm password</label>
       <!-- Password confirmation input field with validation error messages -->
       <input id="confirmPassword" type="password" name="confirmPassword" autocomplete="new-password">
-      <p th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
-      <p th:if="${#fields.hasErrors('passwordConfirmationValid')}" th:errors="*{passwordConfirmationValid}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+      <p class="form-error" th:if="${#fields.hasErrors('passwordConfirmationValid')}" th:errors="*{passwordConfirmationValid}"></p>
 
       <!-- Submit button for the registration form -->
       <button type="submit">Register</button>

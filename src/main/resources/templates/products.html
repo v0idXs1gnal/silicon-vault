@@ -18,10 +18,14 @@
     <h1>Products</h1>
 
     <!-- Search form for products -->
-    <form th:action="@{/products}" method="get">
-      <label for="search">Search products</label>
-      <input id="search" type="search" name="search" th:value="${search}">
+    <form class="catalog-filters" th:action="@{/products}" method="get">
+      <div class="filter-field">
+        <label for="search">Search products</label>
+        <input id="search" type="search" name="search" th:value="${search}">
+      </div>
+      
       <!-- Category filter dropdown -->
+      <div class="filter-field">
       <label for="category">Category</label>
       <select id="category" name="category">
         <option value="">All categories</option>
@@ -30,6 +34,7 @@
                 th:text="${category.name}"
                 th:selected="${category.id == categoryId}"></option>
       </select>
+      </div>
       <!-- Submit button for the search form -->
       <button type="submit">Show Results</button>
     </form>

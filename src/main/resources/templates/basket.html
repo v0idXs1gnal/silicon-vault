@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <!-- Main navigation bar (shared across pages) -->
+  <!-- Main navigation bar (shared across pages) -->
   <header>
     <nav th:replace="~{fragments/navigation :: navigation}"></nav>
   </header>
@@ -31,25 +31,27 @@
       <p>Price: $<span th:text="${product.price}"></span></p>
 
       <!-- Display the quantity of the product in the basket -->
-      <form th:action="@{/basket/update/{productId}(productId=${product.id})}" method="post">
-        <label>
-          Quantity:
-          <input type="number" name="quantity" min="1" th:max="${product.stock}" th:value="${basket.items[product.id]}" required>
-        </label>
-        <button type="submit">Update</button>
-      </form>
+      <div class="basket-actions">
+        <form th:action="@{/basket/update/{productId}(productId=${product.id})}" method="post">
+          <label>
+            Quantity:
+            <input type="number" name="quantity" min="1" th:max="${product.stock}" th:value="${basket.items[product.id]}" required>
+          </label>
+          <button type="submit">Update</button>
+        </form>
 
-      <!-- Remove item from basket button -->
-      <form th:action="@{/basket/remove/{productId}(productId=${product.id})}" method="post">
-        <button type="submit">Remove</button>
-      </form>
+        <!-- Remove item from basket button -->
+        <form th:action="@{/basket/remove/{productId}(productId=${product.id})}" method="post">
+          <button type="submit">Remove</button>
+        </form>
+      </div>
     </article>
 
     <!-- Display the subtotal of the basket -->
     <p>Subtotal: $<span th:text="${#numbers.formatDecimal(subtotal, 1, 2)}">0.00</span></p>
 
     <!-- Link to proceed to checkout -->
-    <a th:if="${!#lists.isEmpty(products)}" th:href="@{/checkout}">Proceed to checkout</a>
+    <a class="checkout-action" th:if="${!#lists.isEmpty(products)}" th:href="@{/checkout}">Proceed to checkout</a>
   </main>
 </body>
 

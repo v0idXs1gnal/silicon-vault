@@ -33,7 +33,7 @@
     <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
 
     <!-- Add to basket button with quantity input -->
-    <form th:if="${product.stock > 0}" th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">
+    <form class="product-purchase" th:if="${product.stock > 0}" th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">
       <label for="quantity">Quantity</label>
       <input type="number" id="quantity" name="quantity" min="1" th:max="${product.stock}" value="1" required>
       <button type="submit">Add to basket</button>
