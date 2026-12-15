@@ -9,7 +9,9 @@
 
   <!-- Basket and account links -->
   <div class="nav-account">
-    <a th:href="@{/basket}">Basket</a>
+    <a class="nav-basket" th:href="@{/basket}">
+      Basket <span class="basket-count" th:text="${session.basketStore != null ? session.basketStore.getItemCount(session.userId) : 0}">0</span>
+    </a>
     <a th:if="${session.userId == null}" th:href="@{/login}">Log In</a>
     <a th:if="${session.userId == null}" th:href="@{/register}">Register</a>
 

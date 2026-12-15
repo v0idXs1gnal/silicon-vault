@@ -15,6 +15,7 @@ direction and will evolve alongside the implementation.
 - Product detail pages
 - Generic category illustrations on product listings and detail pages
 - Session-based shopping basket with quantity updates and subtotal (separate baskets per user within a browser session)
+- Basket item count in the navigation
 - Guest basket merges into the user's basket at sign-in
 - Route protection for checkout and profile (interceptor)
 - Transactional checkout with stock validation and price snapshots
@@ -23,7 +24,7 @@ direction and will evolve alongside the implementation.
 - Product-page quantity selector
 
 ## Planned Features
-- Responsive storefront layout and styling, including a basket count
+- Responsive storefront layout and styling
 - Additional product filters
 
 ## Tech Stack

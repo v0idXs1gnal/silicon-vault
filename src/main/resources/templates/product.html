@@ -18,6 +18,9 @@
     <!-- Back to products link -->
     <a th:href="@{/products}">Back to products</a>
 
+    <!-- Basket message -->
+    <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
+
     <!-- Product name-->
     <h1 th:text="${product.name}">Product name</h1>
 
@@ -30,9 +33,6 @@
         <p>Specifications: <span th:text="${product.specs}"></span></p>
         <p>Price: $<span th:text="${product.price}"></span></p>
         <p>Stock: <span th:text="${product.stock}"></span></p>
-
-        <!-- Basket message -->
-        <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
 
         <!-- Add to basket button with quantity input -->
         <form class="product-purchase" th:if="${product.stock > 0}" th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">

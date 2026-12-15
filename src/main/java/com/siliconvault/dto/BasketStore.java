@@ -20,6 +20,15 @@ public class BasketStore {
         return userBaskets.computeIfAbsent(userId, id -> new Basket());
     }
 
+    // Returns the total number of items in the basket for a given user.
+    public long getItemCount(Long userId) {
+        Basket basket = userId == null ? guestBasket : userBaskets.get(userId);
+        if (basket == null) {
+            return 0;
+        }
+        return basket.getItems().values().stream().mapToLong(Integer::longValue).sum();
+    }
+
     // Moves guest basket items into the user's basket, adding quantities for matching products.
     public void mergeGuestIntoUser(Long userId) {
         Basket userBasket = getBasket(userId);
