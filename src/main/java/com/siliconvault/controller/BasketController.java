@@ -33,6 +33,7 @@ public class BasketController {
     // Handles adding an item to the shopping basket, checking for stock availability.
     @PostMapping("/basket/add/{productId}")
     public String addItem(@PathVariable("productId") Long productId,
+            @RequestParam(name = "quantity", defaultValue = "1") int quantity,
             HttpSession session, RedirectAttributes redirectAttributes) {
 
         // Check if the product exists in the database
@@ -40,16 +41,16 @@ public class BasketController {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
         
         Basket basket = currentBasket(session);
-        int quantity = basket.getItems().getOrDefault(productId, 0);
+        int currentQuantity = basket.getItems().getOrDefault(productId, 0);
         
-        // Prevent the basket quantity from exceeding available stock.
-        if (quantity >= product.getStock()) {
-            redirectAttributes.addFlashAttribute("basketMessage", "No more stock is available.");
+        // Check the requested amount against the stock not already in this basket.
+        if (quantity < 1 || quantity > product.getStock() - currentQuantity) {
+            redirectAttributes.addFlashAttribute("basketMessage", "Please choose a quantity within the available stock.");
             return "redirect:/products/" + productId;
         }
 
-        // Add the product to the basket.
-        basket.addItem(productId);
+        // Add the product to the basket with the specified quantity.
+        basket.addItem(productId, quantity);
         redirectAttributes.addFlashAttribute("basketMessage", "Product added to basket.");
         return "redirect:/products/" + productId; // Redirect back to the product page.
     }

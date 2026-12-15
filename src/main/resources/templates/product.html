@@ -31,10 +31,14 @@
     <!-- Basket message -->
     <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
 
-    <!-- Add to basket button -->
-    <form th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">
+    <!-- Add to basket button with quantity input -->
+    <form th:if="${product.stock > 0}" th:action="@{/basket/add/{productId}(productId=${product.id})}" method="post">
+      <label for="quantity">Quantity</label>
+      <input type="number" id="quantity" name="quantity" min="1" th:max="${product.stock}" value="1" required>
       <button type="submit">Add to basket</button>
     </form>
+    <!-- Out of stock message -->
+    <p th:if="${product.stock == 0}">Out of stock.</p>
   </main>
 </body>
 

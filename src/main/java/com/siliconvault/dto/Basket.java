@@ -15,9 +15,9 @@ public class Basket {
     }
 
     // Adds an item to the basket, incrementing quantity if it already exists.
-    public void addItem(Long productId) {
-        int quantity = items.getOrDefault(productId, 0);
-        items.put(productId, quantity + 1);
+    public void addItem(Long productId, int quantity) {
+        int currentQuantity = items.getOrDefault(productId, 0);
+        items.put(productId, currentQuantity +  quantity);
     }
 
     // Updates the quantity of an existing basket item.
