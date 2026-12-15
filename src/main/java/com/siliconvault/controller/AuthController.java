@@ -92,7 +92,12 @@ public class AuthController {
             store.mergeGuestIntoUser(loginResult.userId());
         }
 
-        return "redirect:/products";
+        // Check if the user was trying to access the checkout page before logging in.
+        boolean returnToCheckout = Boolean.TRUE.equals(newSession.getAttribute("returnToCheckout"));
+        newSession.removeAttribute("returnToCheckout");
+
+        // Redirect the user to the checkout page if they were trying to access it, otherwise redirect to the home page.
+        return returnToCheckout ? "redirect:/checkout" : "redirect:/";
     }
 
     // Ends the session.

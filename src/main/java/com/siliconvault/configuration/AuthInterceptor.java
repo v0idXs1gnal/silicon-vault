@@ -13,8 +13,13 @@ public class AuthInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         HttpSession session = request.getSession(false); // Avoids creating a session just to check authentication.
 
-        // If the session is null or the userId attribute is not present, redirect to the login page
+        // If there is no session or no authenticated user, redirect to the login page.
         if (session == null || session.getAttribute("userId") == null) {
+            // Remember checkout when a guest attempts to open it with GET.
+            if ("GET".equals(request.getMethod()) && "/checkout".equals(request.getServletPath())) {
+                request.getSession().setAttribute("returnToCheckout", true);
+            }
+            
             response.sendRedirect(request.getContextPath() + "/login");
             return false; // Block the request from reaching the controller
         }

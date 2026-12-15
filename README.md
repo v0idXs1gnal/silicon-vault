@@ -18,9 +18,11 @@ direction and will evolve alongside the implementation.
 - Route protection for checkout and profile (interceptor)
 - Transactional checkout with stock validation and price snapshots
 - Customer profile and order history
+- Shared navigation and return to checkout after sign-in
 
 ## Planned Features
-- Storefront layout and styling
+- Responsive storefront layout and styling, including product images and a basket count
+- Product-page quantity selector
 - Additional product filters
 
 ## Tech Stack

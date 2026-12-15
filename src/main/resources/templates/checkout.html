@@ -8,6 +8,11 @@
 </head>
 
 <body>
+    <!-- Main navigation bar (shared across pages) -->
+  <header>
+    <nav th:replace="~{fragments/navigation :: navigation}"></nav>
+  </header>
+  
   <main>
     <!-- Link back to the basket -->
     <a th:href="@{/basket}">Back to basket</a>

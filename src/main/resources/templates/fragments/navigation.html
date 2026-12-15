@@ -1,0 +1,16 @@
+<nav xmlns:th="http://www.thymeleaf.org" th:fragment="navigation" aria-label="Main navigation">
+  <!-- Primary navigation links -->
+  <a th:href="@{/}">Silicon Vault</a>
+  <a th:href="@{/products}">Products</a>
+  <a th:href="@{/basket}">Basket</a>
+
+  <!-- Guest account links -->
+  <a th:if="${session.userId == null}" th:href="@{/login}">Log in</a>
+  <a th:if="${session.userId == null}" th:href="@{/register}">Register</a>
+
+  <!-- Logged-in account links -->
+  <a th:if="${session.userId != null}" th:href="@{/profile}">Profile</a>
+  <form th:if="${session.userId != null}" th:action="@{/logout}" method="post">
+    <button type="submit">Log out</button>
+  </form>
+</nav>
