@@ -40,12 +40,11 @@ public class OrderController {
 
     // Shows the basket review and the shipping form. Only signed-in users can reach this (AuthInterceptor).
     @GetMapping("/checkout")
-    public String showCheckout(HttpSession session, Model model, RedirectAttributes redirectAttributes) {
+    public String showCheckout(HttpSession session, Model model) {
         Basket basket = currentBasket(session);
 
         if (basket.getItems().isEmpty()) {
-            redirectAttributes.addFlashAttribute("basketMessage", "Your basket is empty.");
-            return "basket"; // Redirect to the basket page if it's empty.
+            return "redirect:/basket"; // Redirect to the basket page if it's empty.
         }
 
         model.addAttribute("checkoutForm", new CheckoutForm());
@@ -61,7 +60,6 @@ public class OrderController {
         Basket basket = currentBasket(session);
 
         if (basket.getItems().isEmpty()) {
-            redirectAttributes.addFlashAttribute("basketMessage", "Your basket is empty.");
             return "redirect:/basket"; // Redirect to the basket page if it's empty.
         }
 

@@ -37,7 +37,7 @@ Start the application with the Maven wrapper:
 .\mvnw spring-boot:run
 ```
 
-If you need to limit memory use, you can run:
+If you need to limit the application’s Java heap, you can run:
 
 ```powershell
 .\mvnw spring-boot:run "-Dspring-boot.run.jvmArguments=-Xmx256m -Xms64m"
@@ -52,13 +52,13 @@ Once the products exist, the seeder skips the catalog to avoid duplicating them.
 ## Testing
 
 JUnit integration tests cover checkout, stock rollback and purchase-price
-snapshots. MockMVC tests check profile access for guests and signed-in users.
+snapshots. MockMVC tests check profile access and the empty-checkout redirect.
 These tests use in-memory H2 databases.
 
 Run these tests with:
 
 ```powershell
-$env:MAVEN_OPTS='-Xmx256m -Xms64m'; .\mvnw -B test '-Dtest=OrderServiceTest,ProfileControllerTest' '-DargLine=-Xmx256m -Xms64m'
+$env:MAVEN_OPTS='-Xmx256m -Xms64m'; .\mvnw -B test '-Dtest=OrderServiceTest,ProfileControllerTest,OrderControllerTest' '-DargLine=-Xmx256m -Xms64m'
 ```
 
 ## Architecture
