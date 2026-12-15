@@ -42,7 +42,7 @@ public class BasketController {
         Basket basket = currentBasket(session);
         int quantity = basket.getItems().getOrDefault(productId, 0);
         
-        // Check if the product is out of stock before adding it to the basket.
+        // Prevent the basket quantity from exceeding available stock.
         if (quantity >= product.getStock()) {
             redirectAttributes.addFlashAttribute("basketMessage", "No more stock is available.");
             return "redirect:/products/" + productId;

@@ -49,7 +49,7 @@ class OrderServiceTest {
     private Product firstProduct;
     private Product secondProduct;
 
-    // Set the session attribute directly to simulate a signed-in user.
+    // Creates a user and two products before each test.
     @BeforeEach
     void setUp() {
         String uniqueId = UUID.randomUUID().toString();

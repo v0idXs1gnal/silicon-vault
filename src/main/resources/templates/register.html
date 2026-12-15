@@ -10,8 +10,6 @@
 <body>
   <main>
     <h1>Create an account</h1>
-    <!-- Success message if registration is successful -->
-    <p th:if="${successMessage}" th:text="${successMessage}"></p>
 
     <!-- Registration form for new users -->
     <form th:action="@{/register}" th:object="${registrationForm}" method="post">

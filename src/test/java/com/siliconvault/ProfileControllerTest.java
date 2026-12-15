@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import com.siliconvault.model.User;
 import com.siliconvault.repository.UserRepository;
 
+// Integration tests for the ProfileController, focusing on access control and verifying the presence of the orders model attribute.
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:profile-controller-tests;DB_CLOSE_DELAY=-1",
         "spring.jpa.hibernate.ddl-auto=create-drop"

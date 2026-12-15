@@ -20,7 +20,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "orders") // "order" is used here because ORDER is a reserved keyword in SQL.
+@Table(name = "orders") // "orders" is used here because ORDER is a reserved keyword in SQL.
 public class Order {
 
     @Id
