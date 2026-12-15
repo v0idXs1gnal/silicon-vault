@@ -19,7 +19,11 @@
     <a th:href="@{/products}">Back to products</a>
 
     <!-- Basket message -->
-    <p th:if="${basketMessage}" th:text="${basketMessage}"></p>
+    <div class="basket-message" th:if="${basketMessage}" role="status">
+      <span th:text="${basketMessage}"></span>
+      <!-- Dismiss button for the basket message. -->
+      <button class="dismiss-message" type="button" hidden>Dismiss</button>
+    </div>
 
     <!-- Product name-->
     <h1 th:text="${product.name}">Product name</h1>
@@ -49,6 +53,7 @@
         th:alt="|Generic illustration of a ${product.category.name} component|" width="2048" height="2048">
     </div>
   </main>
+  <script th:src="@{/js/product.js}"></script>
 </body>
 
 </html>

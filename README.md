@@ -22,6 +22,7 @@ direction and will evolve alongside the implementation.
 - Customer profile and order history
 - Shared navigation and return to checkout after sign-in
 - Product-page quantity selector
+- Dismissible basket messages on product pages
 
 ## Planned Features
 - Responsive storefront layout and styling

@@ -312,6 +312,29 @@ main .basket-actions form {
   background: #3a252d;
 }
 
+/* ---------- Basket Messages ---------- */
+.basket-message {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #46536a;
+  border-radius: 0.4rem;
+  background: #191f2b;
+}
+
+.dismiss-message {
+  margin-left: auto;
+  padding: 0.3rem 0.5rem;
+  background: transparent;
+  color: #c7d5e8;
+}
+
+.dismiss-message:hover {
+  background: #303a4b;
+}
+
 /* ---------- Keyboard focus ---------- */
 input:focus-visible,
 select:focus-visible,
