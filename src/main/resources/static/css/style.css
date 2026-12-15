@@ -152,6 +152,47 @@ article {
   margin: 1rem 0;
 }
 
+/* ---------- Product images ---------- */
+.catalog-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.catalog-product-details {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.catalog-product-details h2 {
+  margin-top: 0;
+}
+
+.product-image {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.product-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.product-details {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.product-detail-image {
+  flex: 0 1 22rem;
+  width: min(100%, 22rem);
+}
+
 /* ---------- Catalog filters ---------- */
 main .catalog-filters {
   flex-direction: row;

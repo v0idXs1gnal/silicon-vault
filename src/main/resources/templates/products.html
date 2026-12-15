@@ -41,17 +41,21 @@
 
     <p th:if="${#lists.isEmpty(products)}">No products found.</p>
 
-    <!-- Display the list of products and their details -->
-    <article th:each="product : ${products}">
-      <h2>
-        <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}">Product name</a>
-      </h2>
-      <p>Brand: <span th:text="${product.brand}">Brand</span></p>
-      <p>Category: <span th:text="${product.category.name}">Category</span></p>
-      <p th:text="${product.description}">Product description</p>
-      <p>Specifications: <span th:text="${product.specs}">Specifications</span></p>
-      <p>Price: $<span th:text="${product.price}">0.00</span></p>
-      <p>Stock: <span th:text="${product.stock}">0</span></p>
+    <!-- Display the list of products and their details/images -->
+    <article class="catalog-product" th:each="product : ${products}">
+      <img class="product-image" th:src="@{${product.imageUrl}}"
+        th:alt="|Generic illustration of a ${product.category.name} component|" width="2048" height="2048" loading="lazy">
+      <div class="catalog-product-details">
+        <h2>
+          <a th:href="@{/products/{id}(id=${product.id})}" th:text="${product.name}">Product name</a>
+        </h2>
+        <p>Brand: <span th:text="${product.brand}">Brand</span></p>
+        <p>Category: <span th:text="${product.category.name}">Category</span></p>
+        <p th:text="${product.description}">Product description</p>
+        <p>Specifications: <span th:text="${product.specs}">Specifications</span></p>
+        <p>Price: $<span th:text="${product.price}">0.00</span></p>
+        <p>Stock: <span th:text="${product.stock}">0</span></p>
+      </div>
     </article>
   </main>
 </body>

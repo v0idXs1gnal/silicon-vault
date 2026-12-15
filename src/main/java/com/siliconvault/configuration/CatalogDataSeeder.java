@@ -54,55 +54,55 @@ public class CatalogDataSeeder implements CommandLineRunner {
                         "AMD Ryzen 7 5700X", "AMD", cpu,
                         new BigDecimal("289.99"), 10,
                         "An eight-core desktop processor for Socket AM4 systems.",
-                        "Cores: 8; Threads: 16; Socket: AM4", "/images/cpu-placeholder.png"),
+                        "Cores: 8; Threads: 16; Socket: AM4", "/images/cpu.jpeg"),
 
                 new Product(
                         "MSI GeForce RTX 4060 VENTUS 2X BLACK 8G OC", "MSI", gpu,
                         new BigDecimal("899.99"), 5,
                         "A dual-fan graphics card for desktop PCs.",
                         "GPU: GeForce RTX 4060; Memory: 8 GB GDDR6; CUDA cores: 3072",
-                        "/images/gpu-placeholder.png"),
+                        "/images/gpu.jpeg"),
 
                 new Product(
                         "AMD Ryzen 5 5600X", "AMD", cpu,
                         new BigDecimal("249.99"), 8,
                         "A six-core desktop processor for Socket AM4 systems.",
-                        "Cores: 6; Threads: 12; Socket: AM4", "/images/cpu-placeholder.png"),
+                        "Cores: 6; Threads: 12; Socket: AM4", "/images/cpu.jpeg"),
 
                 new Product(
                         "Corsair Vengeance LPX 16 GB DDR4-3200", "Corsair", memory,
                         new BigDecimal("199.99"), 12,
                         "A two-module DDR4 desktop memory kit.",
                         "Capacity: 16 GB (2 x 8 GB); Speed: 3200 MT/s; Latency: CL16; Model: CMK16GX4M2E3200C16",
-                        "/images/memory-placeholder.png"),
+                        "/images/memory.jpeg"),
 
                 new Product(
                         "Corsair Vengeance 32 GB DDR5-6000", "Corsair", memory,
                         new BigDecimal("849.99"), 8,
                         "A two-module DDR5 desktop memory kit.",
                         "Capacity: 32 GB (2 x 16 GB); Speed: 6000 MT/s; Latency: CL36; Model: CMK32GX5M2B6000C36",
-                        "/images/memory-placeholder.png"),
+                        "/images/memory.jpeg"),
 
                 new Product(
                         "Samsung 990 EVO Plus 1 TB", "Samsung", storage,
                         new BigDecimal("349.99"), 10,
                         "An M.2 solid-state drive for compatible PCs.",
                         "Capacity: 1 TB; Form factor: M.2 2280; Interface: PCIe 4.0 x4 NVMe",
-                        "/images/storage-placeholder.png"),
+                        "/images/storage.jpeg"),
 
                 new Product(
                         "Samsung 990 EVO Plus 2 TB", "Samsung", storage,
                         new BigDecimal("599.99"), 6,
                         "An M.2 solid-state drive for compatible PCs.",
                         "Capacity: 2 TB; Form factor: M.2 2280; Interface: PCIe 4.0 x4 NVMe",
-                        "/images/storage-placeholder.png"),
+                        "/images/storage.jpeg"),
 
                 new Product(
                         "Corsair RM750e 750 W", "Corsair", psu,
                         new BigDecimal("144.99"), 7,
                         "A fully modular power supply for desktop PCs.",
                         "Power: 750 W; Efficiency: 80 PLUS Gold; Cables: Fully modular",
-                        "/images/psu-placeholder.png")));
+                        "/images/psu.jpeg")));
 
         System.out.println("Initial catalog seeded.");
     }
